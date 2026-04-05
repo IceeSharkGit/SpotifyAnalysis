@@ -1,0 +1,65 @@
+🎵 Spotify 商業分析：營運用戶與資產決策戰情室
+
+本專案為一個端到端 (End-to-End) 的數據決策系統。透過萃取 Spotify 11.4 萬筆曲目特徵，結合 SQL 聚合運算與 Gemini AI 洞察，將原始數據轉化為高階商業變現策略（如：冷門爆款採購、短影音病毒行銷等）。
+
+🚀 快速啟動 (展示專用：零安裝直接看)
+
+本專案已完成「前後端解耦」，前端戰情室已編譯為純靜態無伺服器架構 (Serverless SPA)。
+
+＊＊您不需要安裝任何 Python 或資料庫環境，即可完整體驗數據儀表板與圖表互動！＊＊
+＊＊找到專案資料夾中的 Spotify L2 商業分析資訊圖表.html 檔案。＊＊
+直接 雙擊使用瀏覽器 (Chrome / Edge / Safari) 開啟。
+
+(選用) 若要測試「✨ AI 幕僚生成」功能，請使用文字編輯器打開該 HTML 檔，滑至最底部找到 const apiKey = "";，填入您個人的 Google Gemini API Key 後重新整理網頁即可。
+
+🏗️ 系統架構與檔案目錄 (檢閱專用)
+
+本專案不僅包含前端展示，底層擁有完整的 ETL (萃取、轉置、載入) 資料管線與 SQL 聚合引擎。
+
+| 模組定位 | 檔案名稱 | 工程說明 |
+| L1 靜態展示層 | business_dashboard_spotify_style.html | 最終輸出的商業戰情室。內建 Plotly.js 渲染與 html2canvas 異步圖卡匯出引擎。 |
+| L2 後端應用層 | business_dashboard.py | 商業面板 Python 原始碼 (Streamlit 架構)。 |
+| L2 後端應用層 | personal_dashboard.py | 個人聽覺足跡面板，內建 $O(1)$ Hash Map 曲風在地化轉譯字典。 |
+| L3 資料分析層 | spotify_analytics.py | SQL 聚合引擎，封裝 SQLAlchemy 介面，負責計算完播率與情緒時鐘等 L2 指標。 |
+| L4 資料管線層 | spotify_etl.py | ETL 核心，負責將原始 CSV 增量寫入關聯式資料庫。 |
+| L4 基礎設施層 | setup_mock_db.py | 防禦路徑偏移之資料庫初始化建表腳本。 |
+| 進入點 | main.py / run_portal.py | 系統守護行程與執行入口。 |
+| 原始資料 | dataset.csv | Kaggle Spotify 11.4 萬筆曲目聲學特徵母資料庫。 |
+
+👨‍💻 開發者環境部署 (如需重新運行後端資料管線)
+
+若您需要驗證底層 Python 邏輯與 Streamlit 原始應用程式，請依照以下步驟還原環境：
+
+1. 環境準備
+
+請確保您的電腦已安裝 Python 3.9+。
+在終端機 (Terminal) 執行以下指令安裝依賴套件：
+
+pip install pandas streamlit sqlalchemy plotly google-genai python-dotenv spotipy opencc
+
+
+
+2. 環境變數設定 (安全隔離)
+
+在專案根目錄建立一個 .env 檔案，並配置您的金鑰（本專案嚴格遵守 12-Factor App 準則，金鑰不硬編碼於源碼中）：
+
+GEMINI_API_KEY=您的_Google_Gemini_API_金鑰
+
+
+
+3. 初始化資料庫與執行
+
+依序執行以下指令，系統將自動建表、清洗資料並啟動本地端伺服器：
+
+# 初始化並寫入資料至 SQLite/SQL Server
+python setup_mock_db.py
+python spotify_etl.py
+
+# 啟動 Streamlit 原始戰情室
+streamlit run run_portal.py
+
+4.資料來源：
+Google Gemini協作.
+https://www.kaggle.com/datasets/joebeachcapital/30000-spotify-songs
+https://www.last.fm/home （後來沒用到但相關程式碼未移除）
+
